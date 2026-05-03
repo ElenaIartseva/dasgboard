@@ -1,0 +1,39 @@
+@use '@/styles/mixins' as *;
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: map-get($spacing, 'lg');
+  @include respond-to('mobile') {
+    padding: map-get($spacing, 'sm');
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: map-get($spacing, 'sm');
+  margin-bottom: map-get($spacing, 'lg');
+}
+
+.controls {
+  display: flex;
+  gap: map-get($spacing, 'sm');
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: map-get($spacing, 'md');
+  margin-bottom: map-get($spacing, 'xl');
+}
+
+.icon {
+  width: 40px;
+  max-height: 50px;
+  height: auto;
+}

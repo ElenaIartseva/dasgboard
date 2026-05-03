@@ -1,0 +1,35 @@
+{
+  "dashboard": {
+    "title": "Панель пользователей",
+    "totalUsers": "Всего пользователей",
+    "avgAge": "Средний возраст",
+    "companies": "Компаний"
+  },
+  "users": {
+    "firstName": "Имя",
+    "lastName": "Фамилия",
+    "email": "Email",
+    "phone": "Телефон",
+    "company": "Компания",
+    "address": "Адрес",
+    "age": "Возраст",
+    "personalInfo": "Личная информация",
+    "birthDate": "Дата рождения",
+    "bloodGroup": "Группа крови",
+    "height": "Рост",
+    "weight": "Вес",
+    "street": "Улица",
+    "city": "Город",
+    "state": "Штат",
+    "postalCode": "Почтовый индекс",
+    "country": "Страна",
+    "companyName": "Название компании",
+    "title": "Должность",
+    "department": "Отдел",
+    "university": "Университет",
+    "empty": "Пользователди не найдены"
+  },
+  "filters": {
+    "search": "Поиск по имени..."
+  }
+}

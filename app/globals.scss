@@ -1,0 +1,60 @@
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --secondary: #0ea5e9;
+  --accent: #0284c7;
+
+  --bg-body: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  --toast-success: #10b981;
+  --toast-error: #ef4444;
+  --toast-info: #3b82f6;
+}
+
+[data-theme='dark'] {
+  --primary: #60a5fa;
+  --primary-light: #93c5fd;
+  --secondary: #38bdf8;
+  --accent: #7dd3fc;
+
+  --bg-body: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-card: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+
+  --border: #334155;
+  --border-light: #1e293b;
+
+  --toast-success: #34d399;
+  --toast-error: #f87171;
+  --toast-info: #60a5fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+}

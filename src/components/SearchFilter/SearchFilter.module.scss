@@ -1,0 +1,53 @@
+@use '@/styles/mixins' as *;
+
+.form {
+  display: flex;
+  gap: map-get($spacing, 'xs');
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  align-items: center;
+
+  input {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0;
+    color: var(--text-primary);
+    outline: none;
+    font-size: 0.875rem;
+    min-width: 180px;
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &.error {
+      color: var(--toast-error);
+    }
+  }
+
+  button {
+    background: var(--primary-light);
+    border: none;
+    border-radius: 9999px;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+.icon {
+  width: 26px;
+  max-height: 26px;
+  height: auto;
+}

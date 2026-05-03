@@ -1,0 +1,35 @@
+{
+  "dashboard": {
+    "title": "User Dashboard",
+    "totalUsers": "Total Users",
+    "avgAge": "Average Age",
+    "companies": "Companies"
+  },
+  "users": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "address": "Address",
+    "age": "Age",
+    "personalInfo": "Personal Info",
+    "birthDate": "Birth Date",
+    "bloodGroup": "Blood Group",
+    "height": "Height",
+    "weight": "Weight",
+    "street": "Street",
+    "city": "City",
+    "state": "State",
+    "postalCode": "Postal Code",
+    "country": "Country",
+    "companyName": "Company Name",
+    "title": "Title",
+    "department": "Department",
+    "university": "University",
+    "empty": "No users found"
+  },
+  "filters": {
+    "search": "Search by name..."
+  }
+}
