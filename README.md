@@ -52,6 +52,6 @@
 
 `npm run dev`
 
-`Откройте http://localhost:3000`
+http://localhost:3000
 
 `P.S.: Доступ к API с vpn`
