@@ -1,8 +1,8 @@
-import { User } from '@/types/user';
+import { UserListItem } from '@/types/user';
 
 export interface UserTableProps {
-  users?: User[];
-  onUserClick?: (user: User) => void;
+  users?: UserListItem[];
+  onUserClick?: (user: UserListItem) => void;
   loading?: boolean;
 }
 
@@ -11,8 +11,8 @@ export interface UserTableHeaderProps {
 }
 
 export interface UserTableRowProps {
-  user: User;
-  onClick: (user: User) => void;
+  user: UserListItem;
+  onClick: (user: UserListItem) => void;
   columns: string[];
 }
 

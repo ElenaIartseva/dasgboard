@@ -1,9 +1,15 @@
+import { getApiBaseUrl } from '@/config/api';
 import { UsersResponse } from '@/types/user';
 
-const BASE_URL = 'https://dummyjson.com';
+const fetchOptions: RequestInit = {
+  next: { revalidate: 60 },
+};
 
 export async function fetchUsers(limit: number = 10, skip: number = 0): Promise<UsersResponse> {
-  const res = await fetch(`${BASE_URL}/users?limit=${limit}&skip=${skip}`);
+  const res = await fetch(
+    `${getApiBaseUrl()}/users?limit=${limit}&skip=${skip}`,
+    fetchOptions
+  );
   if (!res.ok) {
     throw new Error(`Failed to fetch users: ${res.status}`);
   }
@@ -16,7 +22,8 @@ export async function searchUsers(
   skip: number = 0
 ): Promise<UsersResponse> {
   const res = await fetch(
-    `${BASE_URL}/users/search?q=${encodeURIComponent(query)}&limit=${limit}&skip=${skip}`
+    `${getApiBaseUrl()}/users/search?q=${encodeURIComponent(query)}&limit=${limit}&skip=${skip}`,
+    fetchOptions
   );
   if (!res.ok) {
     throw new Error(`Failed to search users: ${res.status}`);

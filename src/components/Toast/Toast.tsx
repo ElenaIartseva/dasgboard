@@ -1,19 +1,10 @@
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
 import { ToastProps } from './Toast.props';
 import styles from './Toast.module.scss';
 
-export const Toast = memo(({ message, type = 'info', duration = 3000 }: ToastProps) => {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), duration);
-    return () => clearTimeout(timer);
-  }, [duration]);
-
-  if (!visible) return null;
-
+export const Toast = memo(({ message, type = 'info' }: ToastProps) => {
   return (
-    <div className={`${styles.toast} ${styles[type]}`}>
+    <div className={`${styles.toast} ${styles[type]}`} role="status">
       <span>{message}</span>
     </div>
   );

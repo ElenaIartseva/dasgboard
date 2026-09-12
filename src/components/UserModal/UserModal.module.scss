@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '@/styles/mixins' as *;
 
 .overlay {
@@ -12,7 +13,7 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: map-get($spacing, 'sm');
+  padding: map.get($spacing, 'sm');
 }
 
 .modal {

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { Toast } from '@/src/components/Toast/Toast';
+import { Toast } from '@/components/Toast/Toast';
 
 type ToastType = 'success' | 'error' | 'info';
 

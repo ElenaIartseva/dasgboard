@@ -1,10 +1,11 @@
+@use 'sass:map';
 @use '@/styles/mixins' as *;
 
 .pagination {
   display: flex;
   justify-content: center;
-  gap: map-get($spacing, 'xs');
-  margin-top: map-get($spacing, 'xl');
+  gap: map.get($spacing, 'xs');
+  margin-top: map.get($spacing, 'xl');
 
   a {
     display: inline-flex;

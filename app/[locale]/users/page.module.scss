@@ -1,26 +1,18 @@
+@use 'sass:map';
 @use '@/styles/mixins' as *;
 
 .dashboard {
   max-width: 1400px;
   margin: 0 auto;
-  padding: map-get($spacing, 'lg');
+  padding: map.get($spacing, 'lg');
   @include respond-to('mobile') {
-    padding: map-get($spacing, 'sm');
+    padding: map.get($spacing, 'sm');
   }
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: map-get($spacing, 'sm');
-  margin-bottom: map-get($spacing, 'lg');
 }
 
 .controls {
   display: flex;
-  gap: map-get($spacing, 'sm');
+  gap: map.get($spacing, 'sm');
   align-items: center;
   flex-wrap: wrap;
 }
@@ -28,12 +20,81 @@
 .kpiGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: map-get($spacing, 'md');
-  margin-bottom: map-get($spacing, 'xl');
+  gap: map.get($spacing, 'md');
+  margin-bottom: map.get($spacing, 'xl');
 }
 
 .icon {
   width: 40px;
   max-height: 50px;
   height: auto;
+}
+
+.errorState {
+  text-align: center;
+  padding: map.get($spacing, 'lg');
+}
+
+.retryBtn {
+  margin-top: map.get($spacing, 'sm');
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+
+  &:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+}
+
+.dataRegion {
+  position: relative;
+}
+
+.dataContent {
+  transition: opacity 0.2s ease;
+}
+
+.pendingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: map.get($spacing, 'xl');
+  background: rgba(var(--bg-body-rgb, 245, 247, 250), 0.6);
+  z-index: 5;
+  border-radius: 0.75rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.apiError {
+  text-align: center;
+  padding: map.get($spacing, 'xl');
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+
+  h2 {
+    color: var(--toast-error);
+    margin-bottom: map.get($spacing, 'sm');
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
 }

@@ -15,6 +15,7 @@ export interface Company {
   address: Address;
 }
 
+/** Full user object returned by DummyJSON API (includes sensitive fields). */
 export interface User {
   id: number;
   firstName: string;
@@ -56,8 +57,34 @@ export interface User {
   role?: 'admin' | 'moderator' | 'user';
 }
 
+/** Safe subset used in UI — no password, SSN, bank, etc. */
+export interface UserListItem {
+  id: number;
+  firstName: string;
+  lastName: string;
+  age: number;
+  email: string;
+  phone: string;
+  username: string;
+  birthDate: string;
+  image: string;
+  bloodGroup?: string;
+  height?: number;
+  weight?: number;
+  address?: Address;
+  company?: Pick<Company, 'department' | 'name' | 'title'>;
+  university?: string;
+}
+
 export interface UsersResponse {
   users: User[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
+export interface UsersListResponse {
+  users: UserListItem[];
   total: number;
   skip: number;
   limit: number;

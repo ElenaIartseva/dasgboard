@@ -1,35 +1,33 @@
+@use 'sass:map';
 @use '@/styles/mixins' as *;
 
 .card {
-  background: var(--bg-card);
-  border-radius: 1rem;
-  padding: map-get($spacing, 'md');
   display: flex;
   align-items: center;
-  gap: map-get($spacing, 'sm');
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: map.get($spacing, 'md');
+  background: var(--bg-card);
+  border-radius: 0.75rem;
+  gap: map.get($spacing, 'sm');
   border: 1px solid var(--border);
-  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
 
-  &:hover {
-    transform: translateY(-2px);
-  }
+.icon {
+  font-size: 2rem;
+}
 
-  .icon {
-    font-size: 2.5rem;
-  }
+.content {
+  flex: 1;
+}
 
-  .content {
-    .title {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 0.25rem;
-    }
-    .value {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-  }
+.title {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }

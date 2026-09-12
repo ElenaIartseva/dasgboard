@@ -1,53 +1,43 @@
+@use 'sass:map';
 @use '@/styles/mixins' as *;
 
 .form {
   display: flex;
-  gap: map-get($spacing, 'xs');
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 9999px;
-  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  gap: map.get($spacing, 'xs');
   align-items: center;
 
   input {
-    background: transparent;
-    border: none;
-    padding: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg-surface);
     color: var(--text-primary);
-    outline: none;
-    font-size: 0.875rem;
-    min-width: 180px;
+    min-width: 200px;
 
-    &::placeholder {
-      color: var(--text-muted);
-    }
-
-    &.error {
-      color: var(--toast-error);
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
     }
   }
 
   button {
-    background: var(--primary-light);
-    border: none;
-    border-radius: 9999px;
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--primary);
+    color: white;
 
     &:hover {
-      background: transparent;
+      background: var(--primary-light);
     }
   }
 }
 
 .icon {
-  width: 26px;
-  max-height: 26px;
-  height: auto;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }

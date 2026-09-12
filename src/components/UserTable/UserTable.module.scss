@@ -35,6 +35,15 @@
   @include responsive-table;
 }
 
+.clickableRow {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+}
+
 .skeletonHeader, .skeletonCell {
   height: 20px;
   background: linear-gradient(90deg, var(--border-light) 25%, var(--border) 50%, var(--border-light) 75%);

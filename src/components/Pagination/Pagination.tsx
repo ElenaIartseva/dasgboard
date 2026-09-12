@@ -1,6 +1,9 @@
+'use client';
+
 import { memo } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useNavigationPending } from '@/contexts/NavigationPendingContext';
 import { PaginationProps } from './Pagination.props';
 import styles from './Pagination.module.scss';
 
@@ -9,6 +12,7 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
   const currentPage = currentSkip / limit + 1;
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { navigate } = useNavigationPending();
 
   if (totalPages <= 1) return null;
 
@@ -19,10 +23,19 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
   };
 
   const handleClick = (page: number, e: React.MouseEvent) => {
-    e.preventDefault();
-    if (page >= 1 && page <= totalPages) {
-      onPageChange((page - 1) * limit);
+    if (page < 1 || page > totalPages) {
+      e.preventDefault();
+      return;
     }
+
+    if (onPageChange) {
+      e.preventDefault();
+      onPageChange((page - 1) * limit);
+      return;
+    }
+
+    e.preventDefault();
+    navigate(createPageUrl(page));
   };
 
   const renderPageNumbers = () => {
@@ -39,6 +52,7 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
           href={createPageUrl(i)}
           onClick={(e) => handleClick(i, e)}
           className={i === currentPage ? styles.active : ''}
+          aria-current={i === currentPage ? 'page' : undefined}
         >
           {i}
         </Link>
@@ -48,11 +62,12 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
   };
 
   return (
-    <div className={styles.pagination}>
+    <nav className={styles.pagination} aria-label="Pagination">
       <Link
         href={createPageUrl(currentPage - 1)}
         onClick={(e) => handleClick(currentPage - 1, e)}
         className={currentPage === 1 ? styles.disabled : ''}
+        aria-disabled={currentPage === 1}
       >
         ←
       </Link>
@@ -61,10 +76,11 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
         href={createPageUrl(currentPage + 1)}
         onClick={(e) => handleClick(currentPage + 1, e)}
         className={currentPage === totalPages ? styles.disabled : ''}
+        aria-disabled={currentPage === totalPages}
       >
         →
       </Link>
-    </div>
+    </nav>
   );
 });
 

@@ -22,6 +22,9 @@
         "name": "next"
       }
     ],
+    "types": [
+      "vitest/globals"
+    ],
     "paths": {
       "@/*": [
         "./*"
@@ -29,8 +32,11 @@
       "@/hooks*": [
         "./src/utils/hooks*"
       ],
-      "@/components*": [
-        "./src/components*"
+      "@/components/*": [
+        "./src/components/*"
+      ],
+      "@/config/*": [
+        "./src/config/*"
       ],
       "@/styles*": [
         "./src/styles*"
@@ -40,6 +46,12 @@
       ],
       "@/contexts*": [
         "./src/utils/contexts*"
+      ],
+      "@/utils/*": [
+        "./src/utils/*"
+      ],
+      "@/test/*": [
+        "./src/test/*"
       ]
     }
   },

@@ -3,7 +3,12 @@
     "title": "User Dashboard",
     "totalUsers": "Total Users",
     "avgAge": "Average Age",
-    "companies": "Companies"
+    "avgAgePage": "Average Age (page)",
+    "companies": "Companies",
+    "companiesPage": "Companies (page)",
+    "loading": "Loading users…",
+    "resultsLoaded": "Loaded {total} users",
+    "resultsLoadedSearch": "Found {total} users for \"{query}\""
   },
   "users": {
     "firstName": "First Name",
@@ -27,9 +32,24 @@
     "title": "Title",
     "department": "Department",
     "university": "University",
-    "empty": "No users found"
+    "empty": "No users found",
+    "closeModal": "Close"
   },
   "filters": {
-    "search": "Search by name..."
+    "search": "Search by name...",
+    "submit": "Search",
+    "minLength": "Search query must be at least 2 characters"
+  },
+  "errors": {
+    "title": "Something went wrong!",
+    "tryAgain": "Try again",
+    "loadFailed": "Failed to load users",
+    "apiUnavailable": "Unable to load users",
+    "apiUnavailableHint": "The API may be unavailable. Check your network connection or VPN and try again."
+  },
+  "notFound": {
+    "title": "Not Found",
+    "description": "Could not find requested resource",
+    "home": "Return Home"
   }
 }

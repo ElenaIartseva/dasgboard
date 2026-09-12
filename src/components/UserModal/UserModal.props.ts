@@ -1,7 +1,7 @@
-import { User } from '@/types/user';
+import { UserListItem } from '@/types/user';
 
 export interface UserModalProps {
-  user: User | null;
+  user: UserListItem | null;
   isOpen: boolean;
   onClose: () => void;
 }

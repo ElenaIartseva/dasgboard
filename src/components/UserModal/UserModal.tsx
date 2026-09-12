@@ -1,11 +1,17 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef, useId } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { UserModalProps } from './UserModal.props';
 import styles from './UserModal.module.scss';
 
+const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export const UserModal = ({ user, isOpen, onClose }: UserModalProps) => {
   const t = useTranslations('users');
+  const modalRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -15,15 +21,74 @@ export const UserModal = ({ user, isOpen, onClose }: UserModalProps) => {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const modal = modalRef.current;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    modal?.focus();
+    document.body.style.overflow = 'hidden';
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !modal) return;
+
+      const focusable = Array.from(
+        modal.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => !el.hasAttribute('disabled'));
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    modal?.addEventListener('keydown', handleTab);
+
+    return () => {
+      document.body.style.overflow = '';
+      previouslyFocused?.focus();
+      modal?.removeEventListener('keydown', handleTab);
+    };
+  }, [isOpen]);
+
   if (!isOpen || !user) return null;
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.closeBtn} onClick={onClose}>×</button>
-        
+      <div
+        ref={modalRef}
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={onClose}
+          aria-label={t('closeModal')}
+        >
+          ×
+        </button>
+
         <div className={styles.header}>
-          <h2>{user.firstName} {user.lastName}</h2>
+          <Image
+            src={user.image}
+            alt=""
+            className={styles.avatar}
+            width={100}
+            height={100}
+          />
+          <h2 id={titleId}>{user.firstName} {user.lastName}</h2>
           <p className={styles.username}>@{user.username}</p>
         </div>
 

@@ -1,12 +1,12 @@
-import { Spinner } from '@/src/components/Spinner/Spinner';
+import { Header } from '@/components/Header/Header';
+import { UsersContentSkeleton } from './UsersContentSkeleton';
 import styles from './page.module.scss';
 
 export default function Loading() {
   return (
     <div className={styles.dashboard}>
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '3rem' }}>
-        <Spinner />
-      </div>
+      <Header />
+      <UsersContentSkeleton />
     </div>
   );
 }

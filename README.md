@@ -1,57 +1,84 @@
-![Image alt](./public/image/img_readme.webp)
+## User Dashboard
+
+Next.js 15 dashboard for browsing and searching users from [DummyJSON API](https://dummyjson.com).
 
 ## Об архитектуре
 
-### 1. Next.js 15 App Router
+### 1. Next.js 15 App Router + Server Components
 
-- Серверные компоненты улучшают начальную загрузку и SEO
-- Встроенная поддержка вложенных маршрутов, параллельных маршрутов и улучшенная работа с загрузкой/ошибками
+- Маршрутизация через App Router с локалями (`/en/users`, `/ru/users`)
+- **Server Component** `UsersContent` загружает данные на сервере (SEO, быстрый first paint)
+- **Client Component** `UsersDashboardShell` — интерактивность (поиск, модалка, тема)
+- `Suspense` + skeleton при смене `?q` / `?skip` — header остаётся на месте
+- ISR: `revalidate: 60` для API-запросов
 
 ### 2. TypeScript
 
-- Полная типизация исключает ошибки на этапе разработки
-- Интерфейсы для всех пропсов и стейтов, опциональные поля `?` — для гибкости
+- Полная типизация пропсов, API-ответов и пользовательских данных
+- Strict mode включён
 
 ### 3. SCSS Modules
 
-- Модули предотвращают конфликты имён классов
-- Вынесенные `_variables.scss` и `_mixins.scss` переиспользуются во всех компонентах
+- Изолированные стили компонентов
+- Общие `_variables.scss` и `_mixins.scss` для breakpoints и spacing
 
-### 4. Тема через `data-theme` и контекст
+### 4. Тема через `data-theme`
 
-- Простота переключения и сохранения выбора в `localStorage`
-- Нет необходимости в тяжёлых библиотеках
+- Переключение light/dark через React Context
+- Сохранение выбора в `localStorage`
+- Inline-скрипт в `<head>` предотвращает мигание темы при загрузке
 
 ### 5. Интернационализация (next-intl)
 
-- Стандарт для App Router, встроенная типизация, поддержка динамических сегментов
-- Файлы локализации лежат отдельно, легко расширять
+- Локали: `en`, `ru`
+- Переводы в `messages/`
+- Переключатель языка без полной перезагрузки страницы
 
 ### 6. SRP (Single Responsibility Principle)
 
-- Каждый компонент делает ровно одну вещь: `UserTableHeader`, `UserTableRow`, `Pagination`, `SearchFilter` и т.д.
-- Кастомные хуки (`useUsers`, `useDebounce`) инкапсулируют бизнес-логику
+- Компоненты: `UserTableHeader`, `UserTableRow`, `Pagination`, `SearchFilter` и др.
+- Утилиты: `userMetrics`, `searchParams`
+- Хуки: `useDebounce`, `useSearchParamsState`
 
-### 7. Оптимизация производительности
+### 7. Состояние в URL
 
-- `React.memo` для компонентов, которые редко меняют пропсы
-- `useMemo` для сложных вычислений (средний возраст, уникальные компании) — не пересчитываются при каждом рендере
-- `useCallback` для функций, передаваемых в дочерние компоненты
+- `skip` — текущая страница пагинации
+- `q` — поисковый запрос (можно делиться ссылками)
 
-### 8. UX и обработка ошибок
+### 8. Тестирование и CI
 
-- **Загрузка** - спиннер
-- **Валидация поиска** - (минимум 2 символа) с подсветкой ошибки и тостом
-- **Закрытие модалки по Escape и клику на оверлей** — доступность
+- Unit-тесты на **Vitest** + Testing Library (utils, API, компоненты)
+- `npm run test:coverage` — порог покрытия 90% для core-модулей
+- GitHub Actions: lint → typecheck → test:coverage → build
+
+### 9. Безопасность данных
+
+- Тип `UserListItem` — только поля для UI (без password, SSN, bank)
+- Санитизация на сервере через `toUserListItem()` перед передачей клиенту
+- `API_BASE_URL` настраивается через `.env` (см. `.env.example`)
 
 ---
 
 **Запуск проекта**
 
-`npm install`
-
-`npm run dev`
+```bash
+npm install
+npm run dev
+```
 
 http://localhost:3000
 
-`P.S.: Доступ к API с vpn`
+**Скрипты**
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Dev-сервер |
+| `npm run build` | Production-сборка |
+| `npm run start` | Запуск production |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Проверка типов |
+| `npm run test` | Unit-тесты (Vitest) |
+| `npm run test:watch` | Тесты в watch-режиме |
+| `npm run test:coverage` | Тесты + coverage report |
+
+> P.S.: Доступ к API может требовать VPN

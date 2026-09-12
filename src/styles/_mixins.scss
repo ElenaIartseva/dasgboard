@@ -1,15 +1,16 @@
+@use 'sass:map';
 @use './variables' as *;
 
 @mixin respond-to($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
       @content;
     }
   }
 }
 
 @mixin mobile-tablet {
-  @media (max-width: map-get($breakpoints, 'tablet') - 1px) {
+  @media (max-width: map.get($breakpoints, 'tablet') - 1px) {
     @content;
   }
 }
@@ -21,7 +22,7 @@
     }
     tr {
       display: block;
-      margin-bottom: map-get($spacing, 'md');
+      margin-bottom: map.get($spacing, 'md');
       border: 1px solid var(--border);
       border-radius: 0.5rem;
       background: var(--bg-surface);

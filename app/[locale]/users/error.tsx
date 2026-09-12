@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { useToast } from '@/hooks/useToast';
 import styles from './page.module.scss';
 
@@ -11,22 +12,20 @@ export default function Error({
   reset: () => void;
 }) {
   const { showToast } = useToast();
+  const t = useTranslations('errors');
 
   useEffect(() => {
-    showToast(error.message || 'Failed to load users', 'error');
-  }, [error, showToast]);
+    showToast(error.message || t('loadFailed'), 'error');
+  }, [error, showToast, t]);
 
   return (
     <div className={styles.dashboard}>
-      <div style={{ textAlign: 'center', padding: '2rem' }}>
-        <h2>Something went wrong!</h2>
-        <button
-          onClick={reset}
-          style={{ marginTop: '1rem', padding: '0.5rem 1rem' }}
-        >
-          Try again
+      <div className={styles.errorState}>
+        <h2>{t('title')}</h2>
+        <button type="button" onClick={reset} className={styles.retryBtn}>
+          {t('tryAgain')}
         </button>
       </div>
     </div>
   );
-} 
+}
