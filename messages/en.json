@@ -1,10 +1,12 @@
 {
+  "metadata": {
+    "title": "User Dashboard",
+    "description": "Browse and search users"
+  },
   "dashboard": {
     "title": "User Dashboard",
     "totalUsers": "Total Users",
-    "avgAge": "Average Age",
     "avgAgePage": "Average Age (page)",
-    "companies": "Companies",
     "companiesPage": "Companies (page)",
     "loading": "Loading users…",
     "resultsLoaded": "Loaded {total} users",
@@ -23,6 +25,8 @@
     "bloodGroup": "Blood Group",
     "height": "Height",
     "weight": "Weight",
+    "heightValue": "{value} cm",
+    "weightValue": "{value} kg",
     "street": "Street",
     "city": "City",
     "state": "State",
@@ -39,6 +43,20 @@
     "search": "Search by name...",
     "submit": "Search",
     "minLength": "Search query must be at least 2 characters"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "ru": "Russian"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
+  "pagination": {
+    "ariaLabel": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page"
   },
   "errors": {
     "title": "Something went wrong!",

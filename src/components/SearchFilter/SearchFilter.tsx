@@ -34,14 +34,13 @@ export const SearchFilter = memo(({ onSearch, initialQuery = '' }: SearchFilterP
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={styles.form} noValidate>
       <input
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={t('search')}
         aria-label={t('search')}
-        minLength={2}
       />
       <button type="submit" aria-label={t('submit')}>
         <IconSearch className={styles.icon} />

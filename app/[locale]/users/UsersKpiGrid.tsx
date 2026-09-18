@@ -21,27 +21,23 @@ export type UsersKpiGridProps = {
 };
 
 export function UsersKpiGrid({ titles, values, loading = false }: UsersKpiGridProps) {
-  const display = loading
-    ? { total: '—', avgAge: '—', companies: '—' }
-    : values;
-
   return (
     <div className={styles.kpiGrid}>
       <KPICard
         title={titles.totalUsers}
-        value={display.total}
+        value={values.total}
         icon={<IconAmount className={styles.icon} />}
         loading={loading}
       />
       <KPICard
         title={titles.avgAgePage}
-        value={display.avgAge}
+        value={values.avgAge}
         icon={<IconAge className={styles.icon} />}
         loading={loading}
       />
       <KPICard
         title={titles.companiesPage}
-        value={display.companies}
+        value={values.companies}
         icon={<IconCompany className={styles.icon} />}
         loading={loading}
       />

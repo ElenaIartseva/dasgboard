@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Header } from '@/components/Header/Header';
 import { SearchFilter } from '@/components/SearchFilter/SearchFilter';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher/ThemeSwitcher';
@@ -8,18 +9,45 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher/LanguageSwitcher
 import { UserModal } from '@/components/UserModal/UserModal';
 import { UserModalProvider } from '@/contexts/UserModalContext';
 import { NavigationPendingProvider } from '@/contexts/NavigationPendingContext';
-import {
-  useSearchParamsState,
-  useTransitionSearchParams,
-} from '@/hooks/useSearchParamsState';
+import { useTransitionSearchParams } from '@/hooks/useSearchParamsState';
 import { UserListItem } from '@/types/user';
 import styles from './page.module.scss';
 
-function DashboardShellContent({ children }: { children: React.ReactNode }) {
+function SearchBar() {
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get('q') ?? '';
+  const updateParams = useTransitionSearchParams();
+
+  const handleSearch = useCallback(
+    (query: string) => {
+      updateParams({ q: query || null, skip: '0' });
+    },
+    [updateParams]
+  );
+
+  return <SearchFilter onSearch={handleSearch} initialQuery={searchQuery} />;
+}
+
+function DashboardFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className={styles.dashboard}>
+      <Header>
+        <div className={styles.controls}>
+          <Suspense fallback={<div className={styles.searchSlot} aria-hidden="true" />}>
+            <SearchBar />
+          </Suspense>
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
+      </Header>
+      {children}
+    </div>
+  );
+}
+
+function UserModalShell({ children }: { children: React.ReactNode }) {
   const [selectedUser, setSelectedUser] = useState<UserListItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [searchQuery] = useSearchParamsState('q', '');
-  const updateParams = useTransitionSearchParams();
 
   const openUser = useCallback((user: UserListItem) => {
     setSelectedUser(user);
@@ -31,26 +59,10 @@ function DashboardShellContent({ children }: { children: React.ReactNode }) {
     setSelectedUser(null);
   }, []);
 
-  const handleSearch = useCallback(
-    (query: string) => {
-      updateParams({ q: query || null, skip: '0' });
-    },
-    [updateParams]
-  );
-
   return (
     <UserModalProvider openUser={openUser}>
-      <div className={styles.dashboard}>
-        <Header>
-          <div className={styles.controls}>
-            <SearchFilter onSearch={handleSearch} initialQuery={searchQuery} />
-            <LanguageSwitcher />
-            <ThemeSwitcher />
-          </div>
-        </Header>
-        {children}
-        <UserModal user={selectedUser} isOpen={isModalOpen} onClose={closeModal} />
-      </div>
+      <DashboardFrame>{children}</DashboardFrame>
+      <UserModal user={selectedUser} isOpen={isModalOpen} onClose={closeModal} />
     </UserModalProvider>
   );
 }
@@ -62,16 +74,7 @@ export default function UsersDashboardShell({
 }) {
   return (
     <NavigationPendingProvider>
-      <Suspense
-        fallback={
-          <div className={styles.dashboard}>
-            <Header />
-            {children}
-          </div>
-        }
-      >
-        <DashboardShellContent>{children}</DashboardShellContent>
-      </Suspense>
+      <UserModalShell>{children}</UserModalShell>
     </NavigationPendingProvider>
   );
 }

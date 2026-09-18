@@ -47,15 +47,12 @@ describe('Pagination', () => {
     expect(navigateMock).toHaveBeenCalledWith('/en/users?q=john&skip=20');
   });
 
-  it('uses onPageChange callback when provided', () => {
-    const onPageChange = vi.fn();
+  it('does not render an invalid previous href on the first page', () => {
     renderWithProviders(
-      <Pagination total={50} limit={10} currentSkip={0} onPageChange={onPageChange} />
+      <Pagination total={50} limit={10} currentSkip={0} />
     );
 
-    fireEvent.click(screen.getByRole('link', { name: '2' }));
-
-    expect(onPageChange).toHaveBeenCalledWith(10);
-    expect(navigateMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole('link', { name: 'Previous page' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Previous page')).toHaveAttribute('aria-disabled', 'true');
   });
 });

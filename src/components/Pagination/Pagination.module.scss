@@ -7,7 +7,7 @@
   gap: map.get($spacing, 'xs');
   margin-top: map.get($spacing, 'xl');
 
-  a {
+  a, span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -36,7 +36,6 @@
     &.disabled {
       opacity: 0.5;
       cursor: not-allowed;
-      pointer-events: none;
     }
   }
 }

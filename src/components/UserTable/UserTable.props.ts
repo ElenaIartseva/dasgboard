@@ -2,8 +2,6 @@ import { UserListItem } from '@/types/user';
 
 export interface UserTableProps {
   users?: UserListItem[];
-  onUserClick?: (user: UserListItem) => void;
-  loading?: boolean;
 }
 
 export interface UserTableHeaderProps {

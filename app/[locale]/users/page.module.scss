@@ -4,9 +4,9 @@
 .dashboard {
   max-width: 1400px;
   margin: 0 auto;
-  padding: map.get($spacing, 'lg');
-  @include respond-to('mobile') {
-    padding: map.get($spacing, 'sm');
+  padding: map.get($spacing, 'sm');
+  @include respond-to('tablet') {
+    padding: map.get($spacing, 'lg');
   }
 }
 
@@ -15,6 +15,11 @@
   gap: map.get($spacing, 'sm');
   align-items: center;
   flex-wrap: wrap;
+}
+
+.searchSlot {
+  min-width: 248px;
+  height: 40px;
 }
 
 .kpiGrid {
@@ -65,7 +70,7 @@
   align-items: flex-start;
   justify-content: center;
   padding-top: map.get($spacing, 'xl');
-  background: rgba(var(--bg-body-rgb, 245, 247, 250), 0.6);
+  background: color-mix(in srgb, var(--bg-body) 60%, transparent);
   z-index: 5;
   border-radius: 0.75rem;
 }

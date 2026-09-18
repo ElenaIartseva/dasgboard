@@ -3,16 +3,18 @@
 import { memo } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useNavigationPending } from '@/contexts/NavigationPendingContext';
 import { PaginationProps } from './Pagination.props';
 import styles from './Pagination.module.scss';
 
-export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: PaginationProps) => {
+export const Pagination = memo(({ total, limit, currentSkip }: PaginationProps) => {
   const totalPages = Math.ceil(total / limit);
-  const currentPage = currentSkip / limit + 1;
+  const currentPage = Math.floor(currentSkip / limit) + 1;
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { navigate } = useNavigationPending();
+  const t = useTranslations('pagination');
 
   if (totalPages <= 1) return null;
 
@@ -23,18 +25,8 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
   };
 
   const handleClick = (page: number, e: React.MouseEvent) => {
-    if (page < 1 || page > totalPages) {
-      e.preventDefault();
-      return;
-    }
-
-    if (onPageChange) {
-      e.preventDefault();
-      onPageChange((page - 1) * limit);
-      return;
-    }
-
     e.preventDefault();
+    if (page < 1 || page > totalPages) return;
     navigate(createPageUrl(page));
   };
 
@@ -62,24 +54,34 @@ export const Pagination = memo(({ total, limit, currentSkip, onPageChange }: Pag
   };
 
   return (
-    <nav className={styles.pagination} aria-label="Pagination">
-      <Link
-        href={createPageUrl(currentPage - 1)}
-        onClick={(e) => handleClick(currentPage - 1, e)}
-        className={currentPage === 1 ? styles.disabled : ''}
-        aria-disabled={currentPage === 1}
-      >
-        ←
-      </Link>
+    <nav className={styles.pagination} aria-label={t('ariaLabel')}>
+      {currentPage <= 1 ? (
+        <span className={styles.disabled} aria-disabled="true" aria-label={t('previous')}>
+          ←
+        </span>
+      ) : (
+        <Link
+          href={createPageUrl(currentPage - 1)}
+          onClick={(e) => handleClick(currentPage - 1, e)}
+          aria-label={t('previous')}
+        >
+          ←
+        </Link>
+      )}
       {renderPageNumbers()}
-      <Link
-        href={createPageUrl(currentPage + 1)}
-        onClick={(e) => handleClick(currentPage + 1, e)}
-        className={currentPage === totalPages ? styles.disabled : ''}
-        aria-disabled={currentPage === totalPages}
-      >
-        →
-      </Link>
+      {currentPage >= totalPages ? (
+        <span className={styles.disabled} aria-disabled="true" aria-label={t('next')}>
+          →
+        </span>
+      ) : (
+        <Link
+          href={createPageUrl(currentPage + 1)}
+          onClick={(e) => handleClick(currentPage + 1, e)}
+          aria-label={t('next')}
+        >
+          →
+        </Link>
+      )}
     </nav>
   );
 });

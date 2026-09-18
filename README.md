@@ -8,8 +8,9 @@ Next.js 15 dashboard for browsing and searching users from [DummyJSON API](https
 
 - Маршрутизация через App Router с локалями (`/en/users`, `/ru/users`)
 - **Server Component** `UsersContent` загружает данные на сервере (SEO, быстрый first paint)
-- **Client Component** `UsersDashboardShell` — интерактивность (поиск, модалка, тема)
+- **Client Component** `UsersDashboardShell` — интерактивность (поиск, модалка, тема, язык)
 - `Suspense` + skeleton при смене `?q` / `?skip` — header остаётся на месте
+- Смена локали не показывает route-level loading: текущий экран остаётся до готовности новой страницы
 - ISR: `revalidate: 60` для API-запросов
 
 ### 2. TypeScript
@@ -32,17 +33,17 @@ Next.js 15 dashboard for browsing and searching users from [DummyJSON API](https
 
 - Локали: `en`, `ru`
 - Переводы в `messages/`
-- Переключатель языка без полной перезагрузки страницы
+- Переключатель языка без полной перезагрузки страницы, с сохранением `?q` / `?skip`
 
 ### 6. SRP (Single Responsibility Principle)
 
 - Компоненты: `UserTableHeader`, `UserTableRow`, `Pagination`, `SearchFilter` и др.
 - Утилиты: `userMetrics`, `searchParams`
-- Хуки: `useDebounce`, `useSearchParamsState`
+- Хуки: `useDebounce`, `useTransitionSearchParams`
 
 ### 7. Состояние в URL
 
-- `skip` — текущая страница пагинации
+- `skip` — смещение пагинации (выравнивается по размеру страницы, не уходит за `total`)
 - `q` — поисковый запрос (можно делиться ссылками)
 
 ### 8. Тестирование и CI
